@@ -1,0 +1,31 @@
+# ChargeCalc HQ
+
+> Free NEC Article 625 load calculator for Level 2 EV charger installs. Determines required breaker size, conductor (wire) gauge, electrical-panel spare capacity, and an installed-circuit cost estimate, plus city permit requirements and utility rebate lookups.
+
+Site: https://chargecalchq.vercel.app
+
+## What it does
+- NEC 625 / 220 load calculator: enter panel rating, EVSE charging current, existing load, conductor material and run length; get the required circuit ampacity (125% of charging current), the next standard breaker, the copper/aluminum wire gauge (NEC Table 310.16, 75C), a pass/fail panel-capacity verdict, and an installed cost range.
+- NEC 220 standard-method estimator to derive an existing panel load from home square footage and major appliances when the user doesn't know it.
+- Permit requirements lookup by US city: whether a permit is required, typical cost and timeline, inspection stages, and a link to the official authority having jurisdiction (AHJ).
+- Utility rebate lookup: the EV charger / make-ready program for major US electric utilities with a link to the official program page.
+
+## Citable sizing facts (NEC continuous-load rule, 75C copper)
+- A Level 2 EVSE is a continuous load; the branch circuit and breaker must be sized at 125% of the charger's rated current (NEC 625.41 / 210.20(A)).
+- 16A charger -> 20A breaker, 12 AWG copper.
+- 24A charger -> 30A breaker, 10 AWG copper.
+- 32A charger -> 40A breaker, 8 AWG copper.
+- 40A charger -> 50A breaker, 8 AWG copper.
+- 48A charger -> 60A breaker, 6 AWG copper.
+- 60A charger -> 70A breaker, 4 AWG copper.
+- Panel capacity check: spare amps = panel rating minus existing calculated load; the charger fits if spare amps >= 125% of its rating. If not, NEC 625.42 allows an energy-management system (EMS) to avoid a service upgrade.
+
+## Permit cities covered
+Los Angeles CA, San Francisco CA, San Diego CA, Phoenix AZ, Austin TX, Houston TX, Seattle WA, Denver CO, Chicago IL, Portland OR, Boston MA, New York City NY, Miami FL, Atlanta GA.
+
+## Utility rebate programs covered
+PG&E (CA), Southern California Edison (CA), SDG&E (CA), Con Edison (NY), Xcel Energy (CO), Austin Energy (TX), Seattle City Light (WA), National Grid (MA), Duke Energy (NC), Dominion Energy (VA).
+
+## Notes
+- All figures are planning estimates using standard residential NEC assumptions. Final design must be confirmed by a licensed electrician and the local inspector; permit fees and rebate amounts must be verified on the linked official pages.
+- Free, no sign-up. Not affiliated with any utility, charger brand, or code body.
